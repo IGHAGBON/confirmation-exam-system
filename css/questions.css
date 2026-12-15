@@ -1,0 +1,13 @@
+.table-box textarea[name="question"] {
+    min-height: 130px;
+    line-height: 1.6;
+}
+
+.table-box select {
+    cursor: pointer;
+}
+
+.table-box td:nth-child(2) {
+    min-width: 240px;
+    line-height: 1.5;
+}

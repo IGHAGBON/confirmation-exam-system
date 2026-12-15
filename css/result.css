@@ -1,0 +1,249 @@
+:root {
+    --brand: #187341;
+    --brand-dark: #105b33;
+    --brand-soft: #eaf5ee;
+    --page: #f3f7f4;
+    --text: #1f2933;
+    --muted: #64736a;
+    --border: #d7e2da;
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    font-family: "Poppins", Arial, sans-serif;
+}
+
+body {
+    display: flex;
+    min-height: 100vh;
+    flex-direction: column;
+    background: var(--page);
+    color: var(--text);
+}
+
+.result-header {
+    padding: 20px max(5%, calc((100% - 1000px) / 2));
+    background: linear-gradient(120deg, #155d36, #237c49);
+    color: #fff;
+    box-shadow: 0 4px 14px rgba(20, 66, 40, 0.14);
+}
+
+.logo {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.logo i {
+    font-size: 36px;
+}
+
+.logo h2 {
+    font-size: 22px;
+}
+
+.result-container {
+    width: min(90%, 680px);
+    flex: 1;
+    margin: 36px auto;
+}
+
+.result-card {
+    padding: 36px;
+    border: 1px solid #e6eee8;
+    border-radius: 16px;
+    background: #fff;
+    text-align: center;
+    box-shadow: 0 8px 26px rgba(20, 66, 40, 0.1);
+}
+
+.success-icon {
+    display: flex;
+    width: 82px;
+    height: 82px;
+    align-items: center;
+    justify-content: center;
+    margin: 0 auto 18px;
+    border-radius: 50%;
+    background: var(--brand);
+    color: #fff;
+    font-size: 40px;
+}
+
+.result-card h1 {
+    margin-bottom: 8px;
+    color: var(--brand-dark);
+    font-size: 29px;
+}
+
+.message {
+    margin-bottom: 24px;
+    color: var(--muted);
+}
+
+.candidate-result {
+    padding: 22px;
+    border-radius: 11px;
+    background: #f7faf8;
+    text-align: left;
+}
+
+.candidate-result h2 {
+    margin-bottom: 14px;
+    color: var(--brand-dark);
+    text-align: center;
+}
+
+.result-item {
+    display: flex;
+    justify-content: space-between;
+    gap: 16px;
+    padding: 11px 0;
+    border-bottom: 1px solid var(--border);
+}
+
+.result-item:last-child {
+    border-bottom: 0;
+}
+
+.result-item span {
+    color: var(--muted);
+}
+
+.result-item strong {
+    color: var(--brand-dark);
+    text-align: right;
+    overflow-wrap: anywhere;
+}
+
+.status-box {
+    margin-top: 20px;
+    padding: 13px;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    background: var(--brand-soft);
+    color: var(--brand-dark);
+    font-size: 20px;
+    font-weight: 600;
+    text-align: center;
+}
+
+.pass {
+    border-color: #9ac9a5;
+    background: #e5f4e9;
+    color: #14532d;
+}
+
+.fail {
+    border-color: #efb4b8;
+    background: #fff0f0;
+    color: #8d1c26;
+}
+
+.buttons {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-top: 24px;
+}
+
+.buttons button,
+.btn {
+    display: inline-block;
+    padding: 11px 17px;
+    border: 0;
+    border-radius: 7px;
+    background: var(--brand);
+    color: #fff;
+    cursor: pointer;
+    font: inherit;
+    text-decoration: none;
+    transition: background-color 150ms ease;
+}
+
+.buttons button:hover,
+.btn:hover {
+    background: var(--brand-dark);
+}
+
+.buttons button i {
+    margin-right: 7px;
+}
+
+#logoutBtn,
+.logout {
+    background: #b4232f;
+}
+
+#logoutBtn:hover,
+.logout:hover {
+    background: #921b25;
+}
+
+footer {
+    padding: 14px;
+    background: #155d36;
+    color: #fff;
+    font-size: 14px;
+    text-align: center;
+}
+
+@media (max-width: 600px) {
+    .result-header {
+        padding: 17px 20px;
+    }
+
+    .logo h2 {
+        font-size: 18px;
+    }
+
+    .result-container {
+        margin: 22px auto;
+    }
+
+    .result-card {
+        padding: 24px 18px;
+    }
+
+    .result-card h1 {
+        font-size: 24px;
+    }
+
+    .candidate-result {
+        padding: 16px;
+    }
+
+    .result-item {
+        flex-direction: column;
+        gap: 4px;
+    }
+
+    .result-item strong {
+        text-align: left;
+    }
+}
+
+@media print {
+    body {
+        background: #fff;
+    }
+
+    .buttons,
+    .result-header,
+    footer {
+        display: none;
+    }
+
+    .result-container {
+        width: 100%;
+        margin: 0;
+    }
+
+    .result-card {
+        border: 0;
+        box-shadow: none;
+    }
+}

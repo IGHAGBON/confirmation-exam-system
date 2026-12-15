@@ -1,0 +1,7 @@
+.table-box input[name="duration"] {
+    max-width: 320px;
+}
+
+.table-box td:nth-child(3) {
+    white-space: nowrap;
+}

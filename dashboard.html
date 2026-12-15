@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Candidate Dashboard | Confirmation Examination</title>
+
+    <link rel="stylesheet" href="css/dashboard.css">
+
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet"
+    href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+
+</head>
+
+
+<body>
+
+
+<header class="header">
+
+
+    <div class="logo">
+
+        <i class="fa-solid fa-church"></i>
+
+        <h2>Confirmation Examination System</h2>
+
+    </div>
+
+
+    <button id="logout">
+
+        <i class="fa-solid fa-right-from-bracket"></i>
+
+        Logout
+
+    </button>
+
+
+</header>
+
+
+
+<main class="dashboard">
+
+
+    <!-- Candidate Profile -->
+
+    <section class="profile-card">
+
+
+        <div class="profile-icon">
+
+            <i class="fa-solid fa-user"></i>
+
+        </div>
+
+
+        <h2 id="candidateName">
+            Candidate Name
+        </h2>
+
+
+        <p>
+            Candidate ID:
+            <span id="candidateId"></span>
+        </p>
+
+
+        <p>
+            Parish:
+            <span id="candidateParish"></span>
+        </p>
+
+
+    </section>
+
+
+
+
+
+    <!-- Examination Information -->
+
+
+    <section class="exam-card">
+
+
+        <h2>
+            <i class="fa-solid fa-file-lines"></i>
+            Examination Details
+        </h2>
+
+
+        <div class="details">
+
+
+            <p>
+                <strong>Subject:</strong>
+                Confirmation Knowledge
+            </p>
+
+
+            <p>
+                <strong>Total Questions:</strong>
+                50 Questions
+            </p>
+
+
+            <p>
+                <strong>Duration:</strong>
+                60 Minutes
+            </p>
+
+
+            <p>
+                <strong>Pass Mark:</strong>
+                50%
+            </p>
+
+
+        </div>
+
+
+
+        <div class="rules">
+
+
+            <h3>
+                Examination Rules
+            </h3>
+
+
+            <ul>
+
+                <li>Answer all questions.</li>
+
+                <li>Select only one option per question.</li>
+
+                <li>Do not refresh the examination page.</li>
+
+                <li>Your exam will submit automatically after time expires.</li>
+
+                <li>Ensure stable internet connection.</li>
+
+            </ul>
+
+
+        </div>
+
+
+
+        <button id="startExam">
+
+
+            <i class="fa-solid fa-play"></i>
+
+            Start Examination
+
+
+        </button>
+
+
+    </section>
+
+
+
+</main>
+
+
+
+<footer>
+
+    © 2026 Confirmation Examination System
+
+</footer>
+
+
+
+<script src="js/dashboard.js"></script>
+
+
+</body>
+
+</html>

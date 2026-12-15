@@ -1,0 +1,24 @@
+.table-box input[type="file"] {
+    padding: 8px;
+    background: #f8fbf9;
+}
+
+.table-box input[type="file"]::file-selector-button {
+    margin-right: 10px;
+    padding: 7px 10px;
+    border: 0;
+    border-radius: 5px;
+    background: var(--brand-soft);
+    color: var(--brand-dark);
+    cursor: pointer;
+    font: inherit;
+}
+
+.table-box input[type="file"]::file-selector-button:hover {
+    background: #dcefe2;
+}
+
+.table-box td:first-child img {
+    display: block;
+    border: 2px solid var(--brand-soft);
+}

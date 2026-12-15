@@ -1,0 +1,270 @@
+:root {
+    --brand: #187341;
+    --brand-dark: #105b33;
+    --brand-soft: #eaf5ee;
+    --page: #f3f7f4;
+    --text: #1f2933;
+    --muted: #64736a;
+    --border: #d7e2da;
+    --shadow: 0 6px 22px rgba(20, 66, 40, 0.09);
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    font-family: "Poppins", Arial, sans-serif;
+}
+
+body {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    background: var(--page);
+    color: var(--text);
+}
+
+.header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+    padding: 18px max(5%, calc((100% - 1200px) / 2));
+    background: linear-gradient(120deg, #155d36, #237c49);
+    color: #fff;
+    box-shadow: 0 4px 14px rgba(20, 66, 40, 0.15);
+}
+
+.logo {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.logo i {
+    font-size: 34px;
+}
+
+.logo h2 {
+    font-size: 21px;
+    font-weight: 600;
+}
+
+#logout {
+    padding: 10px 18px;
+    border: 1px solid rgba(255, 255, 255, 0.65);
+    border-radius: 7px;
+    background: #fff;
+    color: var(--brand-dark);
+    cursor: pointer;
+    font: inherit;
+    font-weight: 600;
+    transition: background-color 160ms ease, transform 160ms ease;
+}
+
+#logout:hover {
+    background: var(--brand-soft);
+    transform: translateY(-1px);
+}
+
+#logout i {
+    margin-right: 7px;
+}
+
+.dashboard {
+    display: grid;
+    width: min(90%, 1100px);
+    grid-template-columns: 300px minmax(0, 1fr);
+    align-items: start;
+    gap: 24px;
+    margin: 36px auto;
+}
+
+.profile-card,
+.exam-card {
+    padding: 28px;
+    border: 1px solid #e6eee8;
+    border-radius: 14px;
+    background: #fff;
+    box-shadow: var(--shadow);
+}
+
+.profile-card {
+    text-align: center;
+}
+
+.profile-icon,
+.profile-image {
+    display: flex;
+    width: 92px;
+    height: 92px;
+    align-items: center;
+    justify-content: center;
+    margin: 0 auto 18px;
+    overflow: hidden;
+    border-radius: 50%;
+    background: var(--brand);
+    color: #fff;
+    font-size: 38px;
+}
+
+.profile-image img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.profile-card h2 {
+    margin-bottom: 14px;
+    color: var(--brand-dark);
+}
+
+.profile-card p {
+    margin: 10px 0;
+    color: var(--muted);
+}
+
+.profile-card span {
+    color: var(--brand-dark);
+    font-weight: 600;
+}
+
+.exam-card h2 {
+    margin-bottom: 22px;
+    color: var(--brand-dark);
+}
+
+.exam-card h2 i {
+    margin-right: 8px;
+    color: var(--brand);
+}
+
+.details {
+    margin-bottom: 22px;
+    padding: 18px;
+    border-radius: 9px;
+    background: var(--brand-soft);
+}
+
+.details p {
+    padding: 6px 0;
+    color: #46564c;
+}
+
+.rules {
+    margin-bottom: 26px;
+}
+
+.rules h3 {
+    margin-bottom: 10px;
+    color: var(--brand-dark);
+}
+
+.rules ul {
+    list-style: none;
+}
+
+.rules li {
+    padding: 6px 0;
+    color: #46564c;
+}
+
+.rules li::before {
+    content: "✓";
+    margin-right: 9px;
+    color: var(--brand);
+    font-weight: 700;
+}
+
+#startExam,
+.subject-card button {
+    width: 100%;
+    padding: 13px 18px;
+    border: 0;
+    border-radius: 8px;
+    background: var(--brand);
+    color: #fff;
+    cursor: pointer;
+    font: inherit;
+    font-weight: 600;
+    transition: background-color 160ms ease, transform 160ms ease;
+}
+
+#startExam:hover,
+.subject-card button:hover {
+    background: var(--brand-dark);
+    transform: translateY(-1px);
+}
+
+#startExam i {
+    margin-right: 8px;
+}
+
+.logout-btn {
+    display: inline-block;
+    margin-left: 16px;
+    padding: 9px 16px;
+    border-radius: 7px;
+    background: #b4232f;
+    color: #fff;
+    text-decoration: none;
+}
+
+.logout-btn:hover {
+    background: #921b25;
+}
+
+.subject-card {
+    margin-top: 18px;
+    padding: 18px;
+    border: 1px solid var(--border);
+    border-left: 4px solid var(--brand);
+    border-radius: 9px;
+    background: #fbfdfb;
+}
+
+.subject-card h3 {
+    margin-bottom: 8px;
+    color: var(--brand-dark);
+}
+
+.subject-card p {
+    margin-bottom: 14px;
+    color: var(--muted);
+}
+
+footer {
+    margin-top: auto;
+    padding: 14px;
+    background: #155d36;
+    color: #fff;
+    font-size: 14px;
+    text-align: center;
+}
+
+@media (max-width: 850px) {
+    .dashboard {
+        grid-template-columns: 1fr;
+        margin: 24px auto;
+    }
+
+    .profile-card {
+        order: 0;
+    }
+}
+
+@media (max-width: 520px) {
+    .header {
+        flex-direction: column;
+        padding: 16px;
+    }
+
+    .logo h2 {
+        font-size: 18px;
+    }
+
+    .profile-card,
+    .exam-card {
+        padding: 22px;
+    }
+}

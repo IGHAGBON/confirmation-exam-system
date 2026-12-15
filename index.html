@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Confirmation Examination System | Login</title>
+
+    <!-- CSS -->
+    <link rel="stylesheet" href="css/style.css">
+
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+    <!-- Font Awesome -->
+    <link rel="stylesheet"
+    href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+</head>
+
+<body>
+
+<div class="container">
+
+    <!-- Left Side -->
+    <div class="left-panel">
+
+        <div class="logo">
+            <i class="fa-solid fa-church"></i>
+            <h1> Wetland MFB Confirmation Examination</h1>
+        </div>
+
+        <h2>Welcome!</h2>
+
+        <p>
+            This online examination platform is designed for candidates preparing
+            for Confirmation Examination.
+        </p>
+
+        <div class="instructions">
+
+            <h3>Instructions</h3>
+
+            <ul>
+
+                <li>Read each question carefully.</li>
+
+                <li>Each question carries one mark.</li>
+
+                <li>Only one answer is correct.</li>
+
+                <li>Do not refresh your browser.</li>
+
+                <li>Exam will submit automatically when time expires.</li>
+
+                <li>Click Submit after answering all questions.</li>
+
+            </ul>
+
+        </div>
+
+    </div>
+
+    <!-- Right Side -->
+
+    <div class="right-panel">
+
+        <div class="login-box">
+
+            <h2>Candidate Login</h2>
+
+            <p>Please login to begin your examination.</p>
+
+            <form id="loginForm">
+
+                <div class="input-group">
+
+                    <label>
+                        <i class="fa-solid fa-user"></i>
+                        Candidate ID
+                    </label>
+
+                    <input
+                    type="text"
+                    id="candidateId"
+                    placeholder="Enter Candidate ID"
+                    required>
+
+                </div>
+
+                <div class="input-group">
+
+                    <label>
+                        <i class="fa-solid fa-lock"></i>
+                        Password
+                    </label>
+
+                    <input
+                    type="password"
+                    id="password"
+                    placeholder="Enter Password"
+                    required>
+
+                </div>
+
+                <div class="input-group">
+
+                    <label>
+                        <i class="fa-solid fa-users"></i>
+                        Parish
+                    </label>
+
+                    <select id="parish" required>
+
+                        <option value="">
+                            Select Parish
+                        </option>
+
+                        <option>
+                            St. Peter Catholic Church
+                        </option>
+
+                        <option>
+                            Holy Family Catholic Church
+                        </option>
+
+                        <option>
+                            St. Joseph Catholic Church
+                        </option>
+
+                        <option>
+                            Sacred Heart Parish
+                        </option>
+
+                    </select>
+
+                </div>
+
+                <button type="submit">
+
+                    <i class="fa-solid fa-right-to-bracket"></i>
+
+                    Login
+
+                </button>
+
+            </form>
+
+            <div id="message"></div>
+
+        </div>
+
+    </div>
+
+</div>
+
+<footer>
+
+    © 2026 Confirmation Examination System
+
+</footer>
+
+<script src="js/login.js"></script>
+
+</body>
+</html>
