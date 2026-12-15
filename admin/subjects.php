@@ -3,6 +3,8 @@
 require_once "auth.php";
 require_once "../config/database.php";
 
+global $conn;
+
 $message = "";
 $editSubject = null;
 
