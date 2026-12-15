@@ -45,7 +45,7 @@ body {
 }
 
 .result-container {
-    width: min(90%, 680px);
+    width: min(94%, 1000px);
     flex: 1;
     margin: 36px auto;
 }
@@ -70,6 +70,23 @@ body {
     background: var(--brand);
     color: #fff;
     font-size: 40px;
+}
+
+.success-icon.pass {
+    background: var(--brand);
+    color: #fff;
+}
+
+.success-icon.fail {
+    border-color: #b4232f;
+    background: #b4232f;
+    color: #fff;
+}
+
+.success-icon.in-progress {
+    border-color: #64736a;
+    background: #64736a;
+    color: #fff;
 }
 
 .result-card h1 {
@@ -140,6 +157,64 @@ body {
     border-color: #efb4b8;
     background: #fff0f0;
     color: #8d1c26;
+}
+
+.in-progress {
+    display: inline-block;
+    padding: 5px 9px;
+    border-radius: 5px;
+    background: #edf0ee;
+    color: #4b5a50;
+    font-size: 13px;
+    font-weight: 500;
+    white-space: nowrap;
+}
+
+.subject-results {
+    margin-top: 26px;
+    text-align: left;
+}
+
+.subject-results h2 {
+    margin-bottom: 12px;
+    color: var(--brand-dark);
+    font-size: 20px;
+}
+
+.subject-table-wrap {
+    overflow-x: auto;
+}
+
+.subject-results table {
+    width: 100%;
+    border-collapse: collapse;
+    text-align: left;
+}
+
+.subject-results th,
+.subject-results td {
+    padding: 11px 10px;
+    border-bottom: 1px solid var(--border);
+    vertical-align: middle;
+}
+
+.subject-results th {
+    background: var(--brand-soft);
+    color: var(--brand-dark);
+    font-size: 14px;
+    font-weight: 600;
+}
+
+.subject-results td {
+    color: var(--text);
+    font-size: 14px;
+}
+
+.report-note {
+    margin-top: 12px;
+    color: var(--muted);
+    font-size: 12px;
+    line-height: 1.6;
 }
 
 .buttons {
@@ -216,6 +291,12 @@ footer {
         padding: 16px;
     }
 
+    .subject-results th,
+    .subject-results td {
+        padding: 9px 7px;
+        font-size: 12px;
+    }
+
     .result-item {
         flex-direction: column;
         gap: 4px;
@@ -245,5 +326,19 @@ footer {
     .result-card {
         border: 0;
         box-shadow: none;
+    }
+
+    .subject-table-wrap {
+        overflow: visible;
+    }
+
+    .subject-results th,
+    .subject-results td {
+        padding: 8px 6px;
+        font-size: 11px;
+    }
+
+    .report-note {
+        font-size: 10px;
     }
 }
