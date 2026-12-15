@@ -145,13 +145,14 @@ $insert = mysqli_prepare(
 
         candidate_id,
         subject_id,
+        total_questions,
         score,
         percentage,
         status
 
     )
 
-    VALUES(?,?,?,?,?)"
+    VALUES(?,?,?,?,?,?)"
 
 );
 
@@ -159,11 +160,13 @@ mysqli_stmt_bind_param(
 
     $insert,
 
-    "siids",
+    "siiids",
 
     $candidate_id,
 
     $subject_id,
+
+    $totalQuestions,
 
     $score,
 
