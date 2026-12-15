@@ -4,6 +4,11 @@ require_once "auth.php";
 require_once "../config/database.php";
 
 $message = "";
+$editSubject = null;
+
+if (isset($_GET['updated'])) {
+    $message = "Subject updated successfully.";
+}
 
 
 // ================================
@@ -110,69 +115,76 @@ if(isset($_GET['delete'])){
 
 if(isset($_POST['update_subject'])){
 
-
     $id = (int)$_POST['id'];
+    $subject_name = trim($_POST['subject_name']);
+    $duration = (int)$_POST['duration'];
 
+    if ($id < 1 || $subject_name === "" || $duration < 1) {
+        $message = "Enter a subject name and a duration greater than zero.";
+        $editSubject = [
+            'id' => $id,
+            'subject_name' => $subject_name,
+            'duration' => $duration
+        ];
+    } else {
+        $update = mysqli_prepare(
+            $conn,
+            "UPDATE subjects
+             SET subject_name = ?, duration = ?
+             WHERE id = ?"
+        );
 
-    $subject_name =
-    mysqli_real_escape_string(
-        $conn,
-        $_POST['subject_name']
-    );
+        if (!$update) {
+            die("Unable to prepare the subject update.");
+        }
 
+        mysqli_stmt_bind_param(
+            $update,
+            "sii",
+            $subject_name,
+            $duration,
+            $id
+        );
 
-    $duration =
-    (int)$_POST['duration'];
+        if (!mysqli_stmt_execute($update)) {
+            die("Unable to update the subject.");
+        }
 
-
-
-    $update = mysqli_prepare(
-
-        $conn,
-
-        "UPDATE subjects
-
-        SET subject_name=?,
-            duration=?
-
-        WHERE id=?"
-
-    );
-
-
-
-    mysqli_stmt_bind_param(
-
-        $update,
-
-        "sii",
-
-        $subject_name,
-
-        $duration,
-
-        $id
-
-    );
-
-
-
-    mysqli_stmt_execute($update);
-
-
-    header(
-        "Location:subjects.php"
-    );
-
-    exit();
-
-
+        header("Location: subjects.php?updated=1");
+        exit();
+    }
 }
 
 
 
+// GET SUBJECT FOR EDITING
 
+if (isset($_GET['edit']) && !isset($_POST['update_subject'])) {
+    $editId = (int)$_GET['edit'];
+    $editQuery = mysqli_prepare(
+        $conn,
+        "SELECT id, subject_name, duration
+         FROM subjects
+         WHERE id = ?
+         LIMIT 1"
+    );
 
+    if (!$editQuery) {
+        die("Unable to load the subject for editing.");
+    }
+
+    mysqli_stmt_bind_param($editQuery, "i", $editId);
+    if (!mysqli_stmt_execute($editQuery)) {
+        die("Unable to load the subject for editing.");
+    }
+
+    $editResult = mysqli_stmt_get_result($editQuery);
+    $editSubject = mysqli_fetch_assoc($editResult);
+
+    if (!$editSubject) {
+        $message = "Subject not found.";
+    }
+}
 
 
 // GET SUBJECTS
@@ -380,14 +392,14 @@ Manage Examination Subjects
 
 
 
-<!-- Add Subject -->
+<!-- Add or Edit Subject -->
 
 <div class="table-box">
 
 
 <h2>
 
-Add New Subject
+<?php echo $editSubject ? "Edit Subject" : "Add New Subject"; ?>
 
 </h2>
 
@@ -395,11 +407,18 @@ Add New Subject
 
 <form method="POST">
 
+<?php if ($editSubject) { ?>
+<input
+type="hidden"
+name="id"
+value="<?php echo (int)$editSubject['id']; ?>">
+<?php } ?>
 
 <input
 type="text"
 name="subject_name"
 placeholder="Subject Name"
+value="<?php echo $editSubject ? htmlspecialchars($editSubject['subject_name'], ENT_QUOTES, 'UTF-8') : ''; ?>"
 required>
 
 
@@ -408,22 +427,27 @@ required>
 type="number"
 name="duration"
 placeholder="Duration (Minutes)"
+min="1"
+value="<?php echo $editSubject ? (int)$editSubject['duration'] : ''; ?>"
 required>
 
 
 
 <button
 type="submit"
-name="add_subject">
+name="<?php echo $editSubject ? 'update_subject' : 'add_subject'; ?>">
 
 
-<i class="fa-solid fa-plus"></i>
+<i class="fa-solid <?php echo $editSubject ? 'fa-save' : 'fa-plus'; ?>"></i>
 
-Add Subject
+<?php echo $editSubject ? "Save Changes" : "Add Subject"; ?>
 
 
 </button>
 
+<?php if ($editSubject) { ?>
+<a href="subjects.php" class="cancel-edit">Cancel</a>
+<?php } ?>
 
 
 </form>
@@ -519,8 +543,21 @@ Minutes
 <td>
 
 
+<div class="subject-actions">
+
 <a
-href="subjects.php?delete=<?php echo $row['id']; ?>"
+href="subjects.php?edit=<?php echo (int)$row['id']; ?>"
+class="edit-btn">
+
+<i class="fa-solid fa-pen-to-square"></i>
+
+Edit
+
+</a>
+
+
+<a
+href="subjects.php?delete=<?php echo (int)$row['id']; ?>"
 class="delete-btn"
 
 onclick="return confirm('Delete this subject?')">
@@ -530,6 +567,8 @@ onclick="return confirm('Delete this subject?')">
 Delete
 
 </a>
+
+</div>
 
 
 </td>

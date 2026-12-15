@@ -5,3 +5,37 @@
 .table-box td:nth-child(3) {
     white-space: nowrap;
 }
+
+.subject-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+
+.edit-btn,
+.cancel-edit {
+    display: inline-block;
+    padding: 8px 11px;
+    border-radius: 6px;
+    color: #fff;
+    text-decoration: none;
+    white-space: nowrap;
+}
+
+.edit-btn {
+    background: var(--brand);
+}
+
+.edit-btn:hover {
+    background: var(--brand-dark);
+}
+
+.cancel-edit {
+    align-self: flex-start;
+    padding: 10px 14px;
+    background: #64736a;
+}
+
+.cancel-edit:hover {
+    background: #4b5a50;
+}
